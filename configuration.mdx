@@ -1,0 +1,151 @@
+---
+title: Configuring Your Documentation Space
+description: Customize your space settings to match your workflow and team needs.
+---
+
+## Overview
+
+Tailor Ian Proshkovskyi's documentation space to your team's preferences. Adjust themes, manage user access, set up backups, and connect external tools through the configuration panel.
+
+<Callout kind="info">
+  Access settings via the admin dashboard at `https://dashboard.example.com/settings`.
+</Callout>
+
+## Quick Configuration Links
+
+<Columns cols={2}>
+  <Card title="Theme Customization" icon="palette" href="#theme-customization">
+    Apply your brand colors and fonts.
+  </Card>
+  <Card title="User Permissions" icon="users" href="#user-permissions">
+    Control who can edit and view docs.
+  </Card>
+  <Card title="Backup Settings" icon="database" href="#backup-settings">
+    Automate exports and recovery.
+  </Card>
+  <Card title="Integrations" icon="plug" href="#integrations">
+    Link with GitHub, Slack, and more.
+  </Card>
+</Columns>
+
+## Theme and Branding Customization
+
+Customize the visual identity with your brand color `#3B82F6` and other settings.
+
+<ParamField path="theme.primaryColor" param-type="string" default="`#3B82F6`">
+  Sets the main accent color for buttons and highlights.
+</ParamField>
+
+<ParamField path="theme.fontFamily" param-type="string" required="false">
+  Custom font stack, e.g., `{["Inter", "sans-serif"]}`.
+</ParamField>
+
+### Example Configuration
+
+<Tabs>
+  <Tab title="JSON Config" icon="code">
+    Update your `config.json` file:
+
+````json
+{
+  "theme": {
+    "primaryColor": "#3B82F6",
+    "fontFamily": "Inter, sans-serif",
+    "logoUrl": "https://example.com/logo.png"
+  }
+}
+````
+  </Tab>
+  <Tab title="Environment Vars" icon="terminal">
+    Set variables in your `.env`:
+
+````bash
+DOCS_THEME_PRIMARY_COLOR=#3B82F6
+DOCS_THEME_FONT_FAMILY=Inter,sans-serif
+````
+  </Tab>
+</Tabs>
+
+## User Permissions and Access Controls
+
+Define roles like admin, editor, and viewer.
+
+<Steps>
+  <Step title="Create Role" icon="user-plus">
+    Navigate to permissions tab and add a new role.
+  </Step>
+  <Step title="Assign Users" icon="users">
+    Select team members and apply the role.
+  </Step>
+  <Step title="Test Access" icon="check-circle">
+    Log in as a user to verify permissions.
+  </Step>
+</Steps>
+
+<ParamField body="permissions.role" param-type="string" required="true">
+  Role names: `admin`, `editor`, `viewer`.
+</ParamField>
+
+<Callout kind="tip">
+  Use role-based access to prevent unauthorized edits.
+</Callout>
+
+## Backup and Export Settings
+
+Enable automatic backups to avoid data loss.
+
+```javascript
+// Sample backup script
+const cron = require('node-cron');
+cron.schedule('0 2 * * *', async () => {
+  await exportSpace('https://api.example.com/export');
+});
+```
+
+<Expandable title="Advanced Backup Options" default-open="false">
+
+Configure retention:
+
+| Option          | Type    | Default     |
+|-----------------|---------|-------------|
+| `retentionDays` | number  | `30`        |
+| `storageUrl`    | string  | S3 bucket   |
+| `format`        | string  | `markdown`  |
+
+</Expandable>
+
+## Integration with External Tools
+
+Connect to GitHub for version control or Slack for notifications.
+
+<CodeGroup tabs="GitHub,Slack">
+```yaml
+# GitHub webhook config
+webhooks:
+  github:
+    url: "https://api.example.com/webhooks/github"
+    events: ["push", "pull_request"]
+```
+```yaml
+# Slack integration
+integrations:
+  slack:
+    webhook: "https://hooks.slack.com/services/YOUR_WEBHOOK"
+    channel: "#docs-updates"
+```
+</CodeGroup>
+
+## Troubleshooting Common Issues
+
+<ExpandableGroup>
+  <Expandable title="Theme Not Applying" default-open="true">
+    Clear cache with `npm run build` and verify `{primaryColor}` syntax.
+  </Expandable>
+  <Expandable title="Permission Denied">
+    Check user roles in the admin panel.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="success">
+  After changes, restart the server to apply configurations.
+</Callout>

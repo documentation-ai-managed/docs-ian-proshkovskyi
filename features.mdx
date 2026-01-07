@@ -1,0 +1,173 @@
+---
+title: Core Features
+description: Explore the essential tools and capabilities for organizing, editing, and collaborating on your project documentation.
+---
+
+## Overview
+
+Ian Proshkovskyi provides powerful tools to streamline your documentation workflow. You create, organize, collaborate, and search content efficiently. These core features help you maintain a professional knowledge base for your projects.
+
+<Columns cols={2}>
+
+<Card title="Creation & Editing" icon="edit-3" href="#create-edit">
+
+Build rich documents with markdown and MDX support.
+
+</Card>
+
+<Card title="Organization" icon="folder" href="#organization">
+
+Structure content using folders and tags for easy navigation.
+
+</Card>
+
+<Card title="Collaboration" icon="users" href="#collaboration">
+
+Share and work together with team members seamlessly.
+
+</Card>
+
+<Card title="Search & Filter" icon="search" href="#search">
+
+Find exactly what you need with advanced search tools.
+
+</Card>
+
+</Columns>
+
+## Create and Edit Documents
+
+Start new documents from templates or blank pages. The editor supports markdown, MDX components, and real-time previews.
+
+<Steps>
+
+<Step title="Create a Document" icon="plus">
+
+Navigate to your workspace and click "New Document".
+
+</Step>
+
+<Step title="Edit Content" icon="edit">
+
+Use the visual editor or switch to source mode for code.
+
+````markdown
+# My Project Docs
+
+## Introduction
+
+Welcome to your documentation.
+````
+
+</Step>
+
+<Step title="Preview and Publish" icon="eye">
+
+Preview changes live, then publish to make available.
+
+</Step>
+
+</Steps>
+
+<Callout kind="tip">
+
+Save drafts automatically to avoid losing work. Use version history to revert changes.
+
+</Callout>
+
+## Organize with Folders and Tags
+
+Keep your documentation structured without complexity.
+
+<Tabs>
+
+<Tab title="Folders" icon="folder">
+
+Create nested folders for hierarchical organization.
+
+```
+📁 Projects
+  📁 API Docs
+    📄 Endpoints.mdx
+  📁 User Guide
+```
+
+Drag and drop files to reorganize.
+
+</Tab>
+
+<Tab title="Tags" icon="tag">
+
+Apply multiple tags for cross-folder searching.
+
+Example tags: `api`, `v1.0`, `internal`, `draft`.
+
+````javascript
+// In frontmatter
+tags: ["api", "feature", "v1.2"]
+````
+
+</Tab>
+
+</Tabs>
+
+## Collaborate and Share
+
+Invite team members with role-based permissions. Generate shareable links for external access.
+
+<CodeGroup tabs="API,Link">
+
+````javascript
+// Share via API
+const response = await fetch('https://api.example.com/docs/share', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+  body: JSON.stringify({ docId: 'doc-123', public: true })
+});
+````
+
+```bash
+# Generate public link
+curl -X POST https://api.example.com/docs/share \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -d '{"docId": "doc-123", "public": true}'
+```
+
+</CodeGroup>
+
+<Callout kind="alert">
+
+Restrict sensitive docs to authenticated users only. Review permissions regularly.
+
+</Callout>
+
+## Search and Filter Content
+
+Use full-text search across all documents. Filter by tags, folders, or dates.
+
+| Filter Type | Description | Example |
+|-------------|-------------|---------|
+| Tags | Match one or more tags | `api` or `api v1.0` |
+| Folders | Scope to path | `Projects/API` |
+| Date | Recent changes | `modified >2024-01-01` |
+
+<Expandable title="Advanced Search Syntax" default-open="false">
+
+Combine filters: `tag:api folder:Projects modified>2024-01-01`.
+
+````javascript
+// API search example
+const results = await fetch('https://api.example.com/docs/search?q=api&tags=api&folder=Projects');
+````
+
+</Expandable>
+
+```mermaid
+graph TD
+    A[Enter Query] --> B[Index Scan]
+    B --> C[Apply Filters]
+    C --> D[Rank Results]
+    D --> E[Display Matches]
+```
+
+These features empower you to manage documentation at scale. Explore [quickstart](/quickstart) for hands-on setup.

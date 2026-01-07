@@ -1,0 +1,141 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and new features in Ian Proshkovskyi.
+---
+
+## Recent Updates
+
+Stay informed about the latest releases. You receive notifications for major versions and breaking changes. Check the tags on each update to prioritize your review.
+
+<Callout kind="info">
+  Subscribe to the RSS feed at `/changelog.xml` for automatic updates.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for shared documents
+- Introduced version history with diff viewer
+
+## Improvements
+
+- Enhanced search with fuzzy matching and filters
+- Optimized performance for large documentation sites
+
+## Bug Fixes
+
+- Fixed rendering issues with nested code blocks
+- Resolved mobile responsiveness for tables
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated dark mode toggle with system preference sync
+- Added export to PDF and Markdown formats
+
+## Bug Fixes
+
+- Corrected frontmatter parsing for complex YAML
+- Fixed anchor link generation in headings
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Updated component syntax to require double quotes on all string attributes
+
+## New Features
+
+- Launched core MDX documentation engine
+- Added support for 15+ custom components like `<Update>` and `<Steps>`
+
+## Initial Setup
+
+- Basic authentication with API keys
+- Dashboard for managing doc spaces
+
+</Update>
+
+## Upcoming Features
+
+Preview what's coming next. These features enter beta soon.
+
+<Columns cols={3}>
+  <Card title="AI Assistant" icon="zap" href="#">
+    Generate documentation outlines automatically using natural language prompts.
+  </Card>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="#">
+    Track page views, search queries, and user engagement metrics.
+  </Card>
+  <Card title="Custom Themes" icon="palette" href="#">
+    Full CSS theming with brand color support like `#3B82F6`.
+  </Card>
+</Columns>
+
+## Migration Guide
+
+Follow these steps to upgrade smoothly, especially for breaking changes in v1.0.0+.
+
+<Steps>
+  <Step title="Backup Your Site" icon="database">
+
+    Create a full export.
+
+````bash
+npx ian-proshkovskyi export --site ./docs --output ./backup
+````
+
+  </Step>
+  <Step title="Update Dependencies" icon="package">
+
+    Use the latest version.
+
+    <CodeGroup tabs="npm,yarn">
+````bash
+npm install ian-proshkovskyi@latest
+````
+````bash
+yarn add ian-proshkovskyi@latest
+````
+    </CodeGroup>
+
+  </Step>
+  <Step title="Fix Breaking Changes" icon="alert-triangle">
+
+    Update string attributes to double quotes.
+
+    <Callout kind="tip">
+      Scan your MDX files: `grep -r "title='.*'" docs/`
+    </Callout>
+
+  </Step>
+  <Step title="Test Locally" icon="play">
+
+    Preview changes.
+
+````bash
+npx ian-proshkovskyi dev
+````
+
+  </Step>
+</Steps>
+
+<Expandable title="Detailed Migration Notes" default-open="false">
+
+For v1.2.0, update Mermaid diagrams to use simple syntax without quotes:
+
+```mermaid
+graph TD
+    A[Client] --> B[API]
+    B --> C[Docs]
+```
+
+Avoid complex labels to prevent parsing errors.
+
+</Expandable>
